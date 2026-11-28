@@ -1,0 +1,29 @@
+# Insiora
+
+## GitHub Actions の lockfile
+
+ワークフローで使う action は、GitHub 公式の lockfile（`.github/workflows/actions.lock`）でコミット SHA に固定している。決定の経緯は [ADR 0024](docs/adr/ci/0024-github-actions-pinning.md) を参照。
+
+### 準備
+
+```sh
+gh extension install github/gh-actions-lock
+```
+
+### 更新方法
+
+| やりたいこと | コマンド |
+| --- | --- |
+| `uses:` を変えた、action を使うワークフローを追加した | `gh actions-lock` |
+| `v1` などの動くタグを、新しいコミットに進める | `gh actions-lock --relock` |
+| lockfile とワークフローが合っているか確認する | `gh actions-lock --verify` |
+
+`gh actions-lock` は lockfile を更新し、`uses:` を正確なバージョン（`@v7.0.1` など）に書き換える。実行後は、ワークフローと lockfile を一緒にコミットする。
+
+### 運用
+
+- lockfile は手で編集しない
+- PR では `verify-lockfile` ワークフローが lockfile を検証する。必須チェック（`verify`）のため、失敗している間はマージできない
+- リポジトリのポリシー「Require lockfile」が有効なため、lockfile に載っていないワークフローは実行されない
+- Dependabot が action を更新する時は、lockfile も同じ PR で更新される
+- lockfile の差分を確認する。`commit` が変わっていれば実行されるコードが変わる。`owner_id` や `repo_id` が変わった時は原因を調べる

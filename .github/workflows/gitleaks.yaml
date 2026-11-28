@@ -10,12 +10,12 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0 # 全履歴を検査するため
 
       # mise.toml で固定したバージョンの gitleaks だけを入れる
-      - uses: jdx/mise-action@v5
+      - uses: jdx/mise-action@v5.3.0
         with:
           install_args: gitleaks
 

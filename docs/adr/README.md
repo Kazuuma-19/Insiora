@@ -58,3 +58,4 @@ Insiora の技術的な決定と、その理由を記録する。
 | No. | 項目 | 決定 |
 | --- | --- | --- |
 | [0024](ci/0024-github-actions-pinning.md) | GitHub Actions の依存の固定 | `gh actions-lock`（lockfile + Require lockfile + PR での検証） |
+| [0025](ci/0025-dependency-update.md) | 依存関係の更新 | Renovate（+ Dependabot alerts） |

@@ -8,6 +8,7 @@ Insiora の技術的な決定と、その理由を記録する。
   - `common/`: 複数の層にまたがる決定
   - `backend/`: backend（Spring Boot）の決定
   - `frontend/`: frontend（React）の決定
+  - `ci/`: CI（GitHub Actions など）の決定
 - 番号はディレクトリをまたいだ通し番号にする。新しい ADR は、全体の最後の番号の次を使う
 - 各 ADR は「決定（理由を含む）」「比較案」「案ごとの概要・メリット・デメリット」「変更履歴」の構成で書く
 - 決定を変更する場合は、内容を更新し、変更履歴に日付と内容を追記する
@@ -51,3 +52,9 @@ Insiora の技術的な決定と、その理由を記録する。
 | [0019](frontend/0019-styling.md) | スタイリング | Tailwind CSS |
 | [0020](frontend/0020-ui-components.md) | UI コンポーネント | 使わない（自作） |
 | [0021](frontend/0021-date-library.md) | 日付ライブラリ | Temporal（+ temporal-polyfill） |
+
+### ci
+
+| No. | 項目 | 決定 |
+| --- | --- | --- |
+| [0024](ci/0024-github-actions-pinning.md) | GitHub Actions の依存の固定 | `gh actions-lock`（lockfile + Require lockfile + PR での検証） |

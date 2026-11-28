@@ -39,7 +39,32 @@ jobs:
           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
           plugins: 'code-review@claude-code-plugins'
           prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'
-          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
+          claude_args: '--model claude-sonnet-5-5 --allowedTools "mcp__github_inline_comment__create_inline_comment"'
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
           # or https://code.claude.com/docs/en/cli-reference for available options
+
+      - name: Report token usage
+        if: always() && steps.claude-review.outputs.execution_file != ''
+        env:
+          EXECUTION_FILE: ${{ steps.claude-review.outputs.execution_file }}
+        run: |
+          # execution_file is a JSON array of SDK messages; accept JSONL too just in case
+          jq -rs '
+            (if (.[0] | type) == "array" then .[0] else . end) as $msgs
+            | ($msgs | map(select(.type == "system" and .subtype == "init")) | first // {}) as $init
+            | ($msgs | map(select(.type == "result")) | last // {}) as $r
+            | ($r.usage // {}) as $u
+            | "## Claude Code Review usage",
+              "",
+              "| Item | Value |",
+              "|---|---|",
+              "| Model | \($init.model // "-") |",
+              "| Input tokens | \($u.input_tokens // 0) |",
+              "| Output tokens | \($u.output_tokens // 0) |",
+              "| Cache write tokens | \($u.cache_creation_input_tokens // 0) |",
+              "| Cache read tokens | \($u.cache_read_input_tokens // 0) |",
+              "| Turns | \($r.num_turns // "-") |",
+              "| Duration | \((($r.duration_ms // 0) / 1000) | floor)s |",
+              "| Cost (API-equivalent) | $\($r.total_cost_usd // 0) |"
+          ' "$EXECUTION_FILE" >> "$GITHUB_STEP_SUMMARY"
 

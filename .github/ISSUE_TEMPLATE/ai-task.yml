@@ -1,0 +1,30 @@
+name: タスク
+description: 人か AI が実装するタスク。AI に任せる時は ai:ready ラベルを付ける
+body:
+  - type: markdown
+    attributes:
+      value: |
+        AI に任せる時は、書き終えてから `ai:ready` ラベルを付ける。自分で作業する時はラベルを付けず、assignee を自分にする。
+        運用ルールは [docs/ai-tasks/README.md](https://github.com/Kazuuma-19/Insiora/blob/main/docs/ai-tasks/README.md) を参照。
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目的
+      description: 何のために、何を変えるか
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 受け入れ条件
+      description: 完了と判断できる条件。確認方法（テスト、コマンド、画面）も書く
+      placeholder: |
+        - [ ] ...
+        - [ ] `./gradlew test` が通る
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: 参考リンク、背景、実装方針の希望など

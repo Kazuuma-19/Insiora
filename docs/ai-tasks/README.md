@@ -10,7 +10,8 @@ flowchart LR
     B -->|実装して PR 作成| C["PR<br/>ai:review"]
     C --> D{"人: レビュー"}
     D -->|問題なし| E["マージ"]
-    D -->|ai:fix を付ける| F["Scheduled task<br/>同じブランチを修正"]
+    D -->|レビューコメント| F["Auto-fix<br/>同じブランチを修正"]
+    C -.->|CI が失敗| F
     F -->|コメントに返信| C
 ```
 
@@ -25,16 +26,37 @@ stateDiagram-v2
     backlog --> ready: 人が承認
     ready --> running: AI が着手
     running --> review: AI が PR 作成
-    review --> fix: 人が修正を依頼
-    fix --> review: AI が修正
+    review --> review: Auto-fix が修正
     review --> [*]: 人がマージ
 
     backlog: ai:backlog
     ready: ai:ready
     running: ai:running（ロック）
     review: ai:review
-    fix: ai:fix（PR に付ける）
 ```
+
+## レビュー後の修正
+
+AI が作った PR は Auto-fix が監視し、レビューコメントと CI の失敗に応じて同じブランチに修正を push する。
+
+```mermaid
+sequenceDiagram
+    actor 人
+    participant PR
+    participant AI as Auto-fix
+
+    人->>PR: Start a review でコメントを書きためる
+    人->>PR: Submit review でまとめて送る
+    PR->>AI: レビューコメント
+    AI->>PR: 同じブランチに修正を push
+    AI->>PR: 各コメントに返信
+    PR-->>AI: CI が失敗したら、それも直す
+    人->>PR: 再レビューしてマージ
+```
+
+- レビューコメントは 1 件ずつ送らず、Submit review でまとめて送る。書いている途中で修正が始まらないようにするため
+- base ブランチとのコンフリクトには反応しない。気づいたら人が頼む
+- 止めたい時は、セッションの Changes カードから Auto-fix をオフにする
 
 ## 人と AI の分担
 
@@ -55,6 +77,7 @@ flowchart TD
 - 自分で作業する時は、先に自分を assign する。`ai:*` ラベルは付けない
 - AI のブランチは `claude/` で始まる。人のブランチは `claude/` 以外にする
 - Issue の本文に `@claude` を書かない。書くと、起票や assign の時に GitHub Actions の Claude も動く
+- AI の返信は自分の GitHub 名義で投稿される。返信に `@claude` が入ると GitHub Actions の Claude も動く
 
 ### 担当の引き継ぎ
 

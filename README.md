@@ -27,3 +27,7 @@ gh extension install github/gh-actions-lock
 - リポジトリのポリシー「Require lockfile」が有効なため、lockfile に載っていないワークフローは実行されない
 - Dependabot が action を更新する時は、lockfile も同じ PR で更新される
 - lockfile の差分を確認する。`commit` が変わっていれば実行されるコードが変わる。`owner_id` や `repo_id` が変わった時は原因を調べる
+
+## AI にタスクを任せる
+
+Issue に `ai:ready` ラベルを付けると、Claude Code の Scheduled task が実装して PR を作る。流れと人と AI の分担は [docs/ai-tasks/README.md](docs/ai-tasks/README.md) を参照。

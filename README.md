@@ -1,5 +1,29 @@
 # Insiora
 
+## 開発環境
+
+ツールのバージョンは `mise.toml` で固定している。Node のパッケージは pnpm workspace で管理し、ロックファイルはルートの `pnpm-lock.yaml` 1 つにまとめる。決定の経緯は [ADR 0002](docs/adr/common/0002-package-manager.md) を参照。
+
+### セットアップ
+
+```sh
+mise install
+pnpm install
+```
+
+`pnpm install` はリポジトリのルートで実行する。workspace の全パッケージ（`frontend/` など）の依存関係がまとめて入る。
+
+### frontend
+
+| やりたいこと | コマンド |
+| --- | --- |
+| 開発サーバーを起動する | `pnpm --filter frontend dev` |
+| ビルドする | `pnpm --filter frontend build` |
+| ビルド結果を確認する | `pnpm --filter frontend preview` |
+| 依存パッケージを追加する | `pnpm --filter frontend add <パッケージ名>` |
+
+`npm` や `yarn` は使わない。`frontend/package-lock.json` のような別のロックファイルを作らないようにするため。
+
 ## GitHub Actions の lockfile
 
 ワークフローで使う action は、GitHub 公式の lockfile（`.github/workflows/actions.lock`）でコミット SHA に固定している。決定の経緯は [ADR 0024](docs/adr/ci/0024-github-actions-pinning.md) を参照。

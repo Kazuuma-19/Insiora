@@ -31,14 +31,12 @@ flowchart LR
 ```mermaid
 stateDiagram-v2
     direction LR
-    [*] --> backlog: 起票
-    backlog --> ready: 人が承認
+    [*] --> ready: 起票して人が付ける
     ready --> running: AI が着手
     running --> review: AI が PR 作成
     review --> review: Auto-fix が修正
     review --> [*]: 人がマージ
 
-    backlog: ai:backlog
     ready: ai:ready
     running: ai:running（ロック）
     review: ai:review

@@ -3,3 +3,9 @@ pre-commit:
     gitleaks:
       # ステージされた変更だけを検査する（秘密情報はログに出さない）
       run: gitleaks git --pre-commit --staged --redact --verbose
+    spotless:
+      # ステージされた Java ファイルを整形し、整形結果をステージし直す
+      root: backend/
+      glob: "backend/**/*.java"
+      run: ./gradlew spotlessApply --quiet
+      stage_fixed: true

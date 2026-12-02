@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["* 0-8 * * 1"],
+  "minimumReleaseAge": "3 days",
+  "dependencyDashboard": true,
+  "enabledManagers": [
+    "mise",
+    "npm",
+    "gradle",
+    "gradle-wrapper",
+    "dockerfile",
+    "docker-compose",
+    "github-actions"
+  ],
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": null
+  },
+  "packageRules": [
+    {
+      "description": "mise の minor と patch を 1 つの PR にまとめる",
+      "matchManagers": ["mise"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "mise non-major"
+    },
+    {
+      "description": "pnpm の minor と patch を 1 つの PR にまとめる",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "pnpm non-major"
+    },
+    {
+      "description": "Gradle の minor と patch を 1 つの PR にまとめる",
+      "matchManagers": ["gradle", "gradle-wrapper"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Gradle non-major"
+    },
+    {
+      "description": "Docker（Dockerfile と docker-compose）の minor と patch を 1 つの PR にまとめる",
+      "matchManagers": ["dockerfile", "docker-compose"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Docker non-major"
+    },
+    {
+      "description": "GitHub Actions の minor と patch を 1 つの PR にまとめる",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "GitHub Actions non-major"
+    }
+  ]
+}

@@ -12,6 +12,21 @@ JSpecify と NullAway を採用する。
 - `@NullMarked` で「既定は null 不可」にすると、アノテーションを付ける箇所が null になりうる所だけで済む
 - Checker Framework より検査が軽く、ビルド時間への影響が小さい
 
+### 設定
+
+- 検査の対象は `AnnotatedPackages=com.insiora` で指定し、配下のパッケージをすべて検査する。`OnlyNullMarked` だと `package-info.java` を置き忘れたパッケージが警告なしに検査から外れるため
+- `package-info.java` の `@NullMarked` も各パッケージに置く。IntelliJ IDEA は NullAway の設定を読まないため、エディタ上の警告をビルドと揃えるのに必要
+- 次のオプションで検査を強める
+
+| オプション | 内容 |
+| --- | --- |
+| `JSpecifyMode` | ジェネリクスや配列の要素の null も検査する（JDK 22 以降が必要で、JDK 25 を使うため問題ない） |
+| `CheckOptionalEmptiness` | 存在を確認していない `Optional` への `get()` を検出する |
+| `HandleTestAssertionLibraries` | `assertThat(x).isNotNull()` などのアサーションを null チェックとして扱う |
+| `AcknowledgeRestrictiveAnnotations` | 未注釈のライブラリでも、付いている `@Nullable` を尊重する |
+
+- Lombok が生成したコードは、Lombok が付ける `@lombok.Generated` をもとに NullAway が検査から外す。値を表すクラスは Lombok より `record` を優先する（生成コードは検査されないため）
+
 ## 比較案
 
 | 案 | 名称 | バージョン | 特徴 | 判定 |
@@ -90,3 +105,4 @@ null を返す可能性がある所は `Optional` を使うなどの規約だけ
 | 日付 | 内容 |
 | --- | --- |
 | 2026-11-18 | 初版作成 |
+| 2026-12-07 | NullAway の設定（検査対象の指定方法、追加のオプション）を追記 |

@@ -3,6 +3,7 @@ plugins {
 	id 'org.springframework.boot' version '4.1.2'
 	id 'io.spring.dependency-management' version '1.1.7'
 	id 'com.diffplug.spotless' version '8.11.0'
+	id 'net.ltgt.errorprone' version '5.2.0'
 }
 
 group = 'com.insiora'
@@ -22,9 +23,12 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.jspecify:jspecify'
 	compileOnly 'org.projectlombok:lombok'
 	runtimeOnly 'org.postgresql:postgresql'
 	annotationProcessor 'org.projectlombok:lombok'
+	errorprone 'com.google.errorprone:error_prone_core:2.52.0'
+	errorprone 'com.uber.nullaway:nullaway:0.14.4'
 	testImplementation 'org.springframework.boot:spring-boot-starter-jdbc-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
@@ -36,6 +40,16 @@ dependencies {
 spotless {
 	java {
 		palantirJavaFormat('2.103.0')
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.errorprone {
+		// @NullMarked のパッケージを検査し、null の誤りはビルドを失敗させる
+		error('NullAway')
+		option('NullAway:OnlyNullMarked', 'true')
+		// Lombok が生成するコードは検査しない
+		disableWarningsInGeneratedCode = true
 	}
 }
 

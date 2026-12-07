@@ -45,11 +45,19 @@ spotless {
 
 tasks.withType(JavaCompile).configureEach {
 	options.errorprone {
-		// @NullMarked のパッケージを検査し、null の誤りはビルドを失敗させる
+		// com.insiora 配下をすべて検査し、null の誤りはビルドを失敗させる
+		// （package-info.java の置き忘れで検査から外れないようにする）
+		// Lombok が生成したコードは @lombok.Generated により NullAway が検査から外す
 		error('NullAway')
-		option('NullAway:OnlyNullMarked', 'true')
-		// Lombok が生成するコードは検査しない
-		disableWarningsInGeneratedCode = true
+		option('NullAway:AnnotatedPackages', 'com.insiora')
+		// ジェネリクスや配列の要素の null も検査する
+		option('NullAway:JSpecifyMode', 'true')
+		// 存在を確認していない Optional への get() を検出する
+		option('NullAway:CheckOptionalEmptiness', 'true')
+		// assertThat(x).isNotNull() などのアサーションを null チェックとして扱う
+		option('NullAway:HandleTestAssertionLibraries', 'true')
+		// 未注釈のライブラリでも、付いている @Nullable は尊重する
+		option('NullAway:AcknowledgeRestrictiveAnnotations', 'true')
 	}
 }
 

@@ -9,3 +9,14 @@ pre-commit:
       glob: "backend/**/*.java"
       run: ./gradlew spotlessApply --quiet
       stage_fixed: true
+    oxlint:
+      # ステージされた frontend のファイルを lint する
+      root: frontend/
+      glob: "frontend/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}"
+      run: pnpm exec oxlint {staged_files}
+    oxfmt:
+      # ステージされた frontend のファイルを整形し、整形結果をステージし直す
+      root: frontend/
+      glob: "frontend/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,jsonc,css,html,md,yaml,yml}"
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true

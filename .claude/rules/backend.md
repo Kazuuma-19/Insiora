@@ -1,3 +1,8 @@
+---
+paths:
+  - "backend/**/*"
+---
+
 # バックエンド
 
 `backend/`（Spring Boot 4 + Java 25 + PostgreSQL）を変更する時のルール。全体のルールは [coding.md](coding.md) を参照。

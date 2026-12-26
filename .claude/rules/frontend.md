@@ -1,3 +1,8 @@
+---
+paths:
+  - "frontend/**/*"
+---
+
 # フロントエンド
 
 `frontend/`（React + TypeScript + Vite）を変更する時のルール。見た目のルールは [design.md](design.md)、全体のルールは [coding.md](coding.md) を参照。

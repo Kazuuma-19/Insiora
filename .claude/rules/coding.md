@@ -35,6 +35,11 @@ frontend・backend・CI のどれを変更する時にも守るルール。層�
 - action の `uses:` を変えた時やワークフローを追加した時は、`gh actions-lock` で `.github/workflows/actions.lock` を更新し、一緒にコミットする。lockfile は手で編集しない（[ADR 0024](../../docs/adr/ci/0024-github-actions-pinning.md)）
 - 依存関係の更新は Renovate が行う。Dependabot の更新 PR の設定は追加しない（[ADR 0025](../../docs/adr/ci/0025-dependency-update.md)）
 
+## コードの書き方
+
+- 共通の処理は 1 か所にまとめ、同じ処理を繰り返し書かない
+- コメントは、実装から読み取れないこと（理由、前提、外部の仕様による制約など）に絞って書く。コードをそのまま言い換えたコメントは書かない
+
 ## ドキュメントとコミット
 
 - ドキュメントとコメントは日本語で書く。コードの識別子は英語にする

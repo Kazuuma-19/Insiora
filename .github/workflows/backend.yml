@@ -1,0 +1,50 @@
+name: backend
+
+on:
+  pull_request:
+    paths:
+      - backend/**
+      - mise.toml # Java のバージョンを変えた時も検査する
+      - .github/workflows/backend.yml
+  push: # setup-gradle は main での実行時だけキャッシュを保存し、PR はそれを復元するだけのため、main でも動かす
+    branches: [main]
+    paths:
+      - backend/**
+      - mise.toml
+      - .github/workflows/backend.yml
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # mise.toml で固定した Java だけを入れる。build.gradle の toolchain をこの JDK で満たし、自動ダウンロードを起こさない
+      - uses: jdx/mise-action@v5.3.0
+        with:
+          install_args: java
+
+      # Gradle のキャッシュと、gradle-wrapper.jar が公式のものかの検証を行う
+      - uses: gradle/actions/setup-gradle@v6.5.0
+
+      # 書式（spotlessCheck）、Error Prone と NullAway（compileJava）、Testcontainers を使うテスト（test）、bootJar をまとめて実行する
+      - name: Check and build
+        working-directory: backend
+        run: ./gradlew spotlessCheck build
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: test-reports
+          path: backend/build/reports/tests/

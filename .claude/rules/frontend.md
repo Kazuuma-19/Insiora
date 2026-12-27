@@ -11,6 +11,7 @@ paths:
 
 - 依存関係の追加は `pnpm --filter frontend add <パッケージ名>` で行う
 - 開発サーバーは `pnpm --filter frontend dev`、ビルドは `pnpm --filter frontend build` で動かす
+- テストは `pnpm --filter frontend test` で実行する
 
 ## リンターとフォーマッター
 

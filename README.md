@@ -26,6 +26,13 @@ pnpm install
 
 `npm` や `yarn` は使わない。`frontend/package-lock.json` のような別のロックファイルを作らないようにするため。
 
+#### ルートの追加
+
+画面は `frontend/src/routes/` にファイルを置いて追加する。開発サーバーの起動中かビルド時に、TanStack Router の Vite プラグインが `frontend/src/routeTree.gen.ts` を生成する。
+
+- `routeTree.gen.ts` は手で編集せず、ルートの変更と一緒にコミットする。ビルドは型チェックを先に行うため、コミットしていないと失敗する
+- ルートの構成を変えた後は、開発サーバーを起動して生成し直してからビルドする
+
 ## GitHub Actions の lockfile
 
 ワークフローで使う action は、GitHub 公式の lockfile（`.github/workflows/actions.lock`）でコミット SHA に固定している。決定の経緯は [ADR 0024](docs/adr/ci/0024-github-actions-pinning.md) を参照。

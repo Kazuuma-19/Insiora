@@ -20,6 +20,8 @@ pnpm install
 | 開発サーバーを起動する | `pnpm --filter frontend dev` |
 | ビルドする | `pnpm --filter frontend build` |
 | ビルド結果を確認する | `pnpm --filter frontend preview` |
+| テストを実行する | `pnpm --filter frontend test` |
+| テストを監視モードで実行する | `pnpm --filter frontend test:watch` |
 | 依存パッケージを追加する | `pnpm --filter frontend add <パッケージ名>` |
 
 `npm` や `yarn` は使わない。`frontend/package-lock.json` のような別のロックファイルを作らないようにするため。

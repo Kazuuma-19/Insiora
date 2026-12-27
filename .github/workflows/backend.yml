@@ -1,10 +1,16 @@
 name: backend
 
 on:
-  pull_request: # main は PR 必須のため、PR の検査だけで main に入るコミットを網羅できる
+  pull_request:
     paths:
       - backend/**
       - mise.toml # Java のバージョンを変えた時も検査する
+      - .github/workflows/backend.yml
+  push: # setup-gradle は main での実行時だけキャッシュを保存し、PR はそれを復元するだけのため、main でも動かす
+    branches: [main]
+    paths:
+      - backend/**
+      - mise.toml
       - .github/workflows/backend.yml
 
 concurrency:

@@ -61,6 +61,18 @@ gh extension install github/gh-actions-lock
 - Dependabot が action を更新する時は、lockfile も同じ PR で更新される
 - lockfile の差分を確認する。`commit` が変わっていれば実行されるコードが変わる。`owner_id` や `repo_id` が変わった時は原因を調べる
 
+## GitHub Actions の linter
+
+ワークフローは actionlint と zizmor で検査する。`.github/workflows/` を変えたコミットの pre-commit と、PR の `workflow-lint` で動く。決定の経緯は [ADR 0026](docs/adr/ci/0026-workflow-linter.md) を参照。
+
+| やりたいこと | コマンド |
+| --- | --- |
+| 構文とシェルを検査する | `actionlint` |
+| セキュリティ上の問題を検査する | `zizmor --offline .github/workflows` |
+
+- zizmor が `unpinned-uses` を指摘した時は、action が lockfile に載っていない。`gh actions-lock` を実行する
+- 修正しない指摘は、該当行に `# zizmor: ignore[ルール名] 理由` を書いて抑止する
+
 ## AI にタスクを任せる
 
 Issue に `ai:ready` ラベルを付けると、Claude Code の Scheduled task が実装して PR を作る。流れと人と AI の分担は [docs/ai-tasks/README.md](docs/ai-tasks/README.md) を参照。

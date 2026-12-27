@@ -1,0 +1,35 @@
+name: workflow-lint
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/**
+      - mise.toml # linter のバージョンを変えた時も検査する
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # shellcheck は、actionlint が run: のシェルを検査する時に使う
+      - uses: jdx/mise-action@v5.3.0
+        with:
+          install_args: actionlint shellcheck zizmor
+
+      - name: Run actionlint
+        run: actionlint
+
+      # 手元の pre-commit と結果をそろえるため、GitHub API は使わない
+      - name: Run zizmor
+        run: zizmor --offline .github/workflows

@@ -20,3 +20,11 @@ pre-commit:
       glob: "frontend/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,jsonc,css,html,md,yaml,yml}"
       run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
+    actionlint:
+      # ワークフローの構文と、run: のシェル（shellcheck）を検査する
+      glob: ".github/workflows/*"
+      run: actionlint
+    zizmor:
+      # ワークフローのセキュリティ上の問題を検査する。CI と結果をそろえるため、GitHub API は使わない
+      glob: ".github/workflows/*"
+      run: zizmor --offline .github/workflows

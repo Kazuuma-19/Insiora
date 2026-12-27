@@ -20,6 +20,9 @@ workflows:
     '.github/workflows/gitleaks.yaml':
         - 'actions/checkout@v7.0.1'
         - 'jdx/mise-action@v5.3.0'
+    '.github/workflows/qodana.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'jetbrains/qodana-action@v2026.3.4'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/gh-actions-lock@verify/v0.5.1'
@@ -56,6 +59,11 @@ dependencies:
         commit: 'sha1-924e7c586e33d7d4bae9c14e26c5d22e2beb6e78'
         owner_id: 216188
         repo_id: 738284564
+    'jetbrains/qodana-action@v2026.3.4':
+        ref: 'v2026.3.4'
+        commit: 'sha1-190c8a80ad0bd07a33eab63aa7f0c2f36ce6c623'
+        owner_id: 878437
+        repo_id: 318547564
     'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6':
         ref: 'v2.2.0'
         commit: 'sha1-0c5077e51419868618aeaa5fe8019c62421857d6'

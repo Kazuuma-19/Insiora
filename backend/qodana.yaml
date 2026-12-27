@@ -1,0 +1,8 @@
+# Qodana の設定（ADR 0007）。CI とローカルの両方でこのファイルを使う
+version: "1.0"
+
+linter: jetbrains/qodana-jvm-community:2026.3
+
+# IDE の既定のインスペクションと同じ検査にする
+profile:
+  name: qodana.recommended

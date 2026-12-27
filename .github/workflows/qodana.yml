@@ -1,0 +1,42 @@
+name: qodana
+
+on:
+  pull_request:
+    paths:
+      - backend/**
+      - mise.toml
+      - .github/workflows/qodana.yml
+  push: # PR からは main のキャッシュしか共有できないため、main でも動かしてキャッシュを作る
+    branches: [main]
+    paths:
+      - backend/**
+      - mise.toml
+      - .github/workflows/qodana.yml
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write # 結果の要約を PR にコメントするため
+      checks: write # 指摘をアノテーションで表示するため
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }} # マージコミットではなく PR のコミットを検査するため
+          fetch-depth: 0 # PR で変わったファイルだけを検査する pr-mode に全履歴が必要
+          persist-credentials: false
+
+      - uses: JetBrains/qodana-action@v2026.3.4
+        with:
+          args: --project-dir backend --print-problems # 指摘の場所と内容をログにも出す
+          additional-cache-key: qodana-2026.3-refs/heads/main # PR でも main のキャッシュを探す。版は primary-cache-key の既定値に合わせ、Qodana の更新時に直す
+          cache-default-branch-only: true # PR ごとに保存すると（1 回約 500 MB）、リポジトリの上限 10 GB を圧迫するため

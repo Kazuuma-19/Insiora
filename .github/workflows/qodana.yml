@@ -31,4 +31,4 @@ jobs:
 
       - uses: JetBrains/qodana-action@v2026.3.4
         with:
-          args: --project-dir backend
+          args: --project-dir backend --print-problems # 指摘の場所と内容をログにも出す

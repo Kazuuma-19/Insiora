@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
 
       # mise.toml で固定した Java だけを入れる。build.gradle の toolchain をこの JDK で満たし、自動ダウンロードを起こさない
-      - uses: jdx/mise-action@v5.7.1
+      - uses: jdx/mise-action@v5.3.0
         with:
           install_args: java
 

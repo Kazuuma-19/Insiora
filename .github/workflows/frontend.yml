@@ -1,0 +1,49 @@
+name: frontend
+
+on:
+  pull_request:
+    paths:
+      - frontend/**
+      # 依存関係と、Node・pnpm のバージョンを変えた時も検査する
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - mise.toml
+      - .github/workflows/frontend.yml
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # mise.toml で固定したバージョンの Node と pnpm だけを入れる
+      - uses: jdx/mise-action@v5.3.0
+        with:
+          install_args: node pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm --filter frontend lint
+
+      - name: Check format
+        run: pnpm --filter frontend format:check
+
+      # build スクリプトは vite build の前に tsc -b で型検査をする
+      - name: Type check and build
+        run: pnpm --filter frontend build
+
+      - name: Test
+        run: pnpm --filter frontend test

@@ -69,4 +69,8 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.named('test') {
 	useJUnitPlatform()
+	testLogging {
+		// 既定では例外の種類と行番号しか出ないため、CI のログだけで原因が分かるように、メッセージとスタックトレースも出す
+		exceptionFormat = 'full'
+	}
 }

@@ -37,10 +37,24 @@ jobs:
       # Gradle のキャッシュと、gradle-wrapper.jar が公式のものかの検証を行う
       - uses: gradle/actions/setup-gradle@v6.5.0
 
-      # 書式（spotlessCheck）、Error Prone と NullAway（compileJava）、Testcontainers を使うテスト（test）、bootJar をまとめて実行する
-      - name: Check and build
+      # どの検査で失敗したかがステップ名で分かるように分ける。前のステップで済んだタスクは Gradle が飛ばすので、二重には実行されない
+      - name: Check format
         working-directory: backend
-        run: ./gradlew spotlessCheck build
+        run: ./gradlew spotlessCheck
+
+      # Error Prone と NullAway の検査もここで行われる
+      - name: Compile
+        working-directory: backend
+        run: ./gradlew classes testClasses
+
+      - name: Test
+        working-directory: backend
+        run: ./gradlew test
+
+      # bootJar のほか、上のステップにない検査が build に追加された時もここで実行される
+      - name: Build
+        working-directory: backend
+        run: ./gradlew build
 
       - name: Upload test reports
         if: failure()

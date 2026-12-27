@@ -44,4 +44,5 @@ frontend・backend・CI のどれを変更する時にも守るルール。層�
 
 - ドキュメントとコメントは日本語で書く。コードの識別子は英語にする
 - コミットメッセージと PR のタイトルは Conventional Commits 形式（`feat: ...`、`fix: ...`、`docs: ...` など）にする
+- PR の本文は [PR テンプレート](../../.github/pull_request_template.md) の見出しに沿って書く（API や `gh` で作る PR には自動で入らないため）。対応する issue があれば、先頭に `Closes #番号` を書く
 - 使い方や手順が変わった時は、`README.md` や `docs/` も同じ PR で更新する

@@ -45,7 +45,18 @@ GitHub Actions のワークフロー（`.github/workflows/`）を、actionlint �
 
 - バージョンを管理するツールが、shellcheck を含めて 3 つ増える
 - 更新で新しいルールが増えると、変えていないワークフローに指摘が出ることがある
-- mise のレジストリでは actionlint が非推奨とされ、フォークの arbitre が案内される（2026-12-27 時点）。更新が止まった時は乗り換えを検討する
+- actionlint は更新が止まり気味で、最終リリースは 2026-03-30 の v1.7.12、最後のコミットは 2026-04-19（2026-12-27 時点）。Actions の新しい構文に対応されない可能性がある
+- mise で actionlint を使うと、非推奨の警告が出る。actionlint の作者ではなく mise の作者が、自作のフォーク [arbitre](https://github.com/jdx/arbitre) への移行を勧めているため（[mise#13960](https://github.com/jdx/mise/pull/13960)）。インストールと実行はできる
+
+### arbitre への乗り換え
+
+arbitre は更新が活発だが、公開から 3 か月弱で改名とメジャーバージョンの更新があり、変化が速いため、今は採用しない。次のどれかが起きた時に、乗り換えを検討する。
+
+- actionlint が、Actions の正しい構文を誤ってエラーにする
+- mise で actionlint をインストールできなくなる
+- actionlint のリポジトリがアーカイブされる
+
+arbitre はセキュリティの検査も持つため、乗り換える時は zizmor も置き換えられるかを合わせて確認する。
 
 ## 案2: actionlint のみ
 

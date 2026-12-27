@@ -6,6 +6,12 @@ on:
       - backend/**
       - mise.toml
       - .github/workflows/qodana.yml
+  push: # PR からは main のキャッシュしか共有できないため、main でも動かしてキャッシュを作る
+    branches: [main]
+    paths:
+      - backend/**
+      - mise.toml
+      - .github/workflows/qodana.yml
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -32,3 +38,5 @@ jobs:
       - uses: JetBrains/qodana-action@v2026.3.4
         with:
           args: --project-dir backend --print-problems # 指摘の場所と内容をログにも出す
+          additional-cache-key: qodana-2026.3-refs/heads/main # PR でも main のキャッシュを探す。版は primary-cache-key の既定値に合わせ、Qodana の更新時に直す
+          cache-default-branch-only: true # PR ごとに保存すると（1 回約 500 MB）、リポジトリの上限 10 GB を圧迫するため

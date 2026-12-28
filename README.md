@@ -1,5 +1,7 @@
 # Insiora
 
+Toggl に記録した時間を見返し、時間の使い方をふり返るアプリ。作る機能の範囲は [要件定義](docs/requirements.md) を参照。
+
 ## 開発環境
 
 ツールのバージョンは `mise.toml` で固定している。Node のパッケージは pnpm workspace で管理し、ロックファイルはルートの `pnpm-lock.yaml` 1 つにまとめる。決定の経緯は [ADR 0002](docs/adr/common/0002-package-manager.md) を参照。

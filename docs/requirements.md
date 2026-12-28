@@ -17,9 +17,8 @@ ID は設計書、Issue、PR から参照する。番号は変えず、削除し
 | 常時 | Ubiquitous | Insiora は、〜する |
 | 状態 | While | 〜の間、Insiora は、〜する |
 | きっかけ | When | 〜時、Insiora は、〜する |
+| 選択 | Where | 〜を備える構成では、Insiora は、〜する |
 | 異常 | If / Then | 〜場合、Insiora は、〜する |
-
-特定の構成だけに当てはまる Where の型は、今は使う要件がない。
 
 ## 機能要件
 

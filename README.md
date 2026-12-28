@@ -1,6 +1,6 @@
 # Insiora
 
-Toggl に記録した時間を見返し、時間の使い方をふり返るアプリ。作る機能の範囲は [要件定義](docs/requirements.md) を参照。
+Toggl に記録した時間を見返し、時間の使い方をふり返るアプリ。作る機能の範囲は [要件定義](docs/specs/requirements.md) を参照。
 
 ## 開発環境
 

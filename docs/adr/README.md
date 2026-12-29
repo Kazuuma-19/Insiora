@@ -22,6 +22,7 @@ Insiora の技術的な決定と、その理由を記録する。
 | [0002](common/0002-package-manager.md) | パッケージマネージャー | pnpm（workspace） |
 | [0011](common/0011-api-definition.md) | API 定義 | TypeSpec |
 | [0023](common/0023-date-time-handling.md) | 日時の扱い | UTC で保存し、ISO 8601 で受け渡す |
+| [0027](common/0027-system-configuration.md) | システム構成 | WSL の k3s で動かし、Ansible で準備、Argo CD で更新する |
 
 ### backend
 

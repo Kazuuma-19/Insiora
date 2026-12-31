@@ -13,6 +13,17 @@ paths:
 - 開発サーバーは `pnpm --filter frontend dev`、ビルドは `pnpm --filter frontend build` で動かす
 - テストは `pnpm --filter frontend test` で実行する
 
+## 構成
+
+[ADR 0028](../../docs/adr/common/0028-architecture.md) に従う。
+
+- `src/` は `routes`、`features`、`shared` に分ける。使ってよい向きは `routes` → `features` → `shared` だけにする
+- `routes` は画面を組み立てるだけにし、部品やフックは `features` に置く
+- `features` は backend のモジュールと同じ名前（`review`、`sync`）で分け、機能どうしは直接使わない
+- 機能の中は `components`、`hooks`、`utils` に分ける。フォルダは、入れるものができた時に作る
+- `shared` には、機能の名前が出てこないものだけを置く
+- 機能の外を参照する時は、`@/` の別名で書く。相対パスは境界の検査をすり抜けるため
+
 ## リンターとフォーマッター
 
 - リンターは oxlint、フォーマッターは oxfmt を使う。ESLint や Prettier は追加しない（[ADR 0005](../../docs/adr/frontend/0005-frontend-linter.md)、[ADR 0006](../../docs/adr/frontend/0006-frontend-formatter.md)）

@@ -2,7 +2,7 @@
 
 ## 決定
 
-Tailwind CSS を採用し、CSS は Tailwind CSS だけで書く。
+Tailwind CSS を採用し、CSS は Tailwind CSS だけで書く。グラフの幅や濃さなど、データで決まる値を CSS 変数で渡す時だけ、`style` 属性を使う（[0029](0029-chart-rendering.md)）。
 
 ### 理由
 
@@ -91,3 +91,4 @@ JavaScript の中で CSS を書き、実行時にスタイルを生成する CSS
 | 日付 | 内容 |
 | --- | --- |
 | 2026-11-18 | 初版作成 |
+| 2026-12-31 | `style` 属性を使える例外（データで決まる値を CSS 変数で渡す時）を追加 |

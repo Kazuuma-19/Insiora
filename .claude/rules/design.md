@@ -9,7 +9,7 @@ paths:
 
 ## スタイリング
 
-- CSS は Tailwind CSS だけで書く。別の CSS ファイル、CSS Modules、CSS-in-JS、`style` 属性でのスタイル指定は使わない（[ADR 0019](../../docs/adr/frontend/0019-styling.md)）
+- CSS は Tailwind CSS だけで書く。別の CSS ファイル、CSS Modules、CSS-in-JS、`style` 属性でのスタイル指定は使わない（[ADR 0019](../../docs/adr/frontend/0019-styling.md)）。例外は、グラフの幅や濃さなど、データで決まる値を CSS 変数で渡す時だけ（下の「グラフ」を参照）
 - 色、余白、文字サイズなどはテーマで一元管理し、画面ごとに任意の値（`text-[13px]`、`bg-[#123456]` など）を書かない。必要な値はテーマに追加する
 - 同じ見た目を繰り返す時は、クラスをコピーせずにコンポーネントにまとめる
 - 余白は 8px の倍数を基本にし、細かい調整にだけ 4px の倍数を使う。Tailwind の余白の 1 単位は 4px のため、`p-2`（8px）、`gap-4`（16px）のように偶数の値を基本にし、`p-1`（4px）や `p-3`（12px）は調整の時だけ使う。`p-0.5` や `p-1.5` のように 4px の倍数にならない値は使わない
@@ -38,6 +38,12 @@ Insiora は自分の時間記録を見るための道具で、装飾より情報
 - UI コンポーネントのライブラリ（shadcn/ui、Radix、MUI など）は使わず、Tailwind CSS と HTML 標準の要素で自作する（[ADR 0020](../../docs/adr/frontend/0020-ui-components.md)）
 - モーダルは `<dialog>`、ポップオーバーは Popover API を使い、フォーカスの管理や Esc で閉じる動作を自前で作り直さない
 - ボタンは `<button>`、リンクは `<a>`（TanStack Router の `Link`）のように、役割に合った HTML の要素を使う。`<div>` にクリック処理を付けない
+
+## グラフ
+
+- グラフのライブラリは使わず、HTML の要素と Tailwind CSS で自作する。折れ線や軸のあるグラフが必要になったら、先に ADR を見直す（[ADR 0029](../../docs/adr/frontend/0029-chart-rendering.md)）
+- データで決まる幅、高さ、位置、濃さ、プロジェクトの色相は、`style={{ "--bar": "25%" }}` のように CSS 変数だけを渡し、`w-(--bar)` や `bg-fill/(--heat)` のようにクラスで使う。明るさや彩度、固定の大きさは `style` に書かない
+- 値は必ず文字でも出す。文字と重複する図形には `aria-hidden="true"` を付ける
 
 ## アクセシビリティ
 

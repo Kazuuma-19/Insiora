@@ -16,13 +16,11 @@ paths:
 
 [ADR 0028](../../docs/adr/common/0028-architecture.md) に従う。
 
-- モジュールは `sync`（取り込み）と `review`（ふり返り）の 2 つ。使ってよい向きは `sync` から `review` だけにする
-- ほかのモジュールから使えるのは、モジュールの直下に置いた型だけにする。`sync` は `review` の窓口を呼び、記録と最後に取り込んだ時刻を渡す
-- モジュールの中は `presentation`、`application`、`domain`、`infrastructure` に分ける。使ってよい向きは ADR 0028 の「層」の表に従う
-- 期間、0 時での分割、合計、やり直しなどのルールは `domain` に書く。`domain` では Spring、JDBC、ほかの層を使わない
-- API の生成した型と RabbitMQ のメッセージの型は `presentation`、Toggl の型は `sync` の `infrastructure` の外に出さない
-- API だけで動かすものにはプロファイル `api`、取り込みだけで動かすものには `worker` を付ける
-- クラスの名前は [用語集](../../docs/specs/glossary.md) に合わせる。新しい言葉を使う時は、用語集に足す
+- モジュールは `sync`（取り込み）と `review`（ふり返り）の 2 つ。使ってよい向きは `sync` から `review` だけにし、公開した窓口を通す
+- モジュールの中は `presentation`、`application`、`domain`、`infrastructure` に分ける
+- ルールは `domain` に書く。`domain` では、ほかの層も Spring も DB も使わない
+- Toggl の形は `sync` の外に出さない
+- 言葉は [用語集](../../docs/specs/glossary.md) に合わせる
 
 ## 書式と静的解析
 
@@ -44,7 +42,6 @@ paths:
 - SQL には名前付きパラメーター（`:from` など）を使い、値を文字列連結で埋め込まない
 - 結果は record にマッピングする
 - 合計は SQL で計算せず、記録を読んで `domain` で計算する
-- ほかのモジュールの表を SQL で読み書きしない
 - スキーマの変更は Flyway のマイグレーション（`src/main/resources/db/migration/V<番号>__<内容>.sql`）で行う。適用済みのマイグレーションは書き換えず、新しいファイルを足す（[ADR 0001](../../docs/adr/backend/0001-db-migration.md)）
 
 ## 日時

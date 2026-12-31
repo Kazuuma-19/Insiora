@@ -37,6 +37,7 @@ Insiora は自分の時間記録を見るための道具で、装飾より情報
 
 - UI コンポーネントのライブラリ（shadcn/ui、Radix、MUI など）は使わず、Tailwind CSS と HTML 標準の要素で自作する（[ADR 0020](../../docs/adr/frontend/0020-ui-components.md)）
 - モーダルは `<dialog>`、ポップオーバーは Popover API を使い、フォーカスの管理や Esc で閉じる動作を自前で作り直さない
+- グラフのライブラリも使わず、自作する（[ADR 0029](../../docs/adr/frontend/0029-chart-rendering.md)）
 - ボタンは `<button>`、リンクは `<a>`（TanStack Router の `Link`）のように、役割に合った HTML の要素を使う。`<div>` にクリック処理を付けない
 
 ## アクセシビリティ

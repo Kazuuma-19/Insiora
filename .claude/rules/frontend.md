@@ -44,6 +44,5 @@ paths:
 
 - 単体テストとコンポーネントのテストは Vitest + React Testing Library + jsdom で書く（[ADR 0009](../../docs/adr/frontend/0009-frontend-test.md)）
 - テストは実装の詳細ではなく、利用者の操作と画面に表示される内容で確認する。要素はロールやラベル（`getByRole`、`getByLabelText`）で取得する
-- グラフは、文字で出している値をコンポーネントのテストで、幅や濃さの計算を関数の単体テストで確認する。jsdom では描画の大きさを確認できない（[ADR 0029](../../docs/adr/frontend/0029-chart-rendering.md)）
 - テストでの API は MSW のハンドラーで差し替える
 - 画面をまたぐ動作は Playwright の E2E テストで確認する（[ADR 0010](../../docs/adr/frontend/0010-e2e-test.md)）

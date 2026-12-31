@@ -53,7 +53,7 @@ Insiora の技術的な決定と、その理由を記録する。
 | [0019](frontend/0019-styling.md) | スタイリング | Tailwind CSS |
 | [0020](frontend/0020-ui-components.md) | UI コンポーネント | 使わない（自作） |
 | [0021](frontend/0021-date-library.md) | 日付ライブラリ | Temporal（+ temporal-polyfill） |
-| [0029](frontend/0029-chart-rendering.md) | グラフの描き方 | ライブラリを使わない（HTML + Tailwind CSS で自作） |
+| [0029](frontend/0029-chart-rendering.md) | グラフの描き方 | ライブラリを使わない（自作） |
 
 ### ci
 

@@ -12,6 +12,16 @@ paths:
 - ビルドとテストは `backend/` で `./gradlew build`、`./gradlew test` を実行する
 - 整形は `./gradlew spotlessApply` で行う。pre-commit（lefthook）でもステージした Java ファイルが整形される
 
+## 構成
+
+[ADR 0028](../../docs/adr/common/0028-architecture.md) に従う。
+
+- モジュールは `sync`（取り込み）と `review`（ふり返り）の 2 つ。使ってよい向きは `sync` から `review` だけにし、公開した窓口を通す
+- モジュールの中は `presentation`、`application`、`domain`、`infrastructure` に分ける
+- ルールは `domain` に書く。`domain` では、ほかの層も Spring も DB も使わない
+- Toggl の形は `sync` の外に出さない
+- 言葉は [用語集](../../docs/specs/terms.md) に合わせる
+
 ## 書式と静的解析
 
 - 書式は Spotless + palantir-java-format に任せ、手で揃えない（[ADR 0003](../../docs/adr/backend/0003-java-formatter.md)）
@@ -31,6 +41,7 @@ paths:
 - DB アクセスは `JdbcClient` で SQL を直接書く。JPA、Spring Data のリポジトリ、jOOQ、MyBatis は使わない（[ADR 0016](../../docs/adr/backend/0016-db-access.md)）
 - SQL には名前付きパラメーター（`:from` など）を使い、値を文字列連結で埋め込まない
 - 結果は record にマッピングする
+- 合計は SQL で計算せず、記録を読んで `domain` で計算する
 - スキーマの変更は Flyway のマイグレーション（`src/main/resources/db/migration/V<番号>__<内容>.sql`）で行う。適用済みのマイグレーションは書き換えず、新しいファイルを足す（[ADR 0001](../../docs/adr/backend/0001-db-migration.md)）
 
 ## 日時
@@ -49,6 +60,7 @@ paths:
 
 ## テスト
 
+- `domain` のルールは、Spring と DB を使わない単体テストで確かめる
 - テストは JUnit + AssertJ + Mockito で書く（[ADR 0008](../../docs/adr/backend/0008-backend-test.md)）
 - DB を使うテストは Testcontainers の PostgreSQL で動かす。H2 などのインメモリ DB は使わない
 - 外部 API を使う処理のテストでは、`@HttpExchange` のインターフェースをモックに差し替え、外部サービスに実際にアクセスしない

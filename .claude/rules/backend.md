@@ -20,7 +20,7 @@ paths:
 - モジュールの中は `presentation`、`application`、`domain`、`infrastructure` に分ける
 - ルールは `domain` に書く。`domain` では、ほかの層も Spring も DB も使わない
 - Toggl の形は `sync` の外に出さない
-- 言葉は [用語集](../../docs/specs/glossary.md) に合わせる
+- 言葉は [用語集](../../docs/specs/terms.md) に合わせる
 
 ## 書式と静的解析
 
